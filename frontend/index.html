@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DevOps E-Commerce Store</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
+    .card { border: 1px solid #ccc; padding: 12px; margin-bottom: 10px; border-radius: 6px; }
+    button { background: #0066cc; color: white; border: none; padding: 6px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>DevOps Storefront</h2>
+  <div id="product-list">Loading products...</div>
+
+  <script>
+    const API = "http://localhost:8080/api";
+
+    async function loadProducts() {
+      const res = await fetch(`${API}/products`);
+      const products = await res.json();
+      document.getElementById("product-list").innerHTML = products.map(p => `
+        <div class="card">
+          <strong>${p.name}</strong> — ₹${p.price} (Stock: ${p.stock})
+          <button onclick="buy(${p.id})">Buy 1</button>
+        </div>
+      `).join("");
+    }
+
+    async function buy(id) {
+      const res = await fetch(`${API}/orders/${id}?quantity=1`, { method: "POST" });
+      alert(await res.text());
+      loadProducts();
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
