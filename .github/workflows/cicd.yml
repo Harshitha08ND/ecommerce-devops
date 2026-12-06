@@ -22,7 +22,12 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: 'maven'
-
+        # 3. Run Automated JUnit 5 & MockMvc Tests
+      - name: Run JUnit Tests
+        working-directory: ./backend
+        run: |
+         chmod +x mvnw
+         ./mvnw test
       # 3. Run Automated JUnit 5 & MockMvc Tests
       - name: Run JUnit Tests
         working-directory: ./backend
